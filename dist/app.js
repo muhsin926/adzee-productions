@@ -2,6 +2,7 @@ const q = (s) => document.querySelector(s);
 const arabic = document.documentElement.lang === 'ar';
 const heroVideo = 'media/sailaban-hero.mp4';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const header = q('header');
 const ambient = q('#ambient');
 const pause = q('#pause');
 let backgroundEnabled = !reduced.matches && !navigator.connection?.saveData;
@@ -18,7 +19,11 @@ function labelPause() {
 }
 ambient.onplay = ambient.onpause = labelPause;
 pause.onclick = () => { backgroundEnabled = ambient.paused; updateFilm(); };
-new IntersectionObserver(([e]) => { visible=e.isIntersecting; updateFilm(); }).observe(q('.hero'));
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  header.classList.toggle('solid', !visible && entry.boundingClientRect.bottom <= 0);
+  updateFilm();
+}).observe(q('.hero'));
 document.addEventListener('visibilitychange',updateFilm);
 reduced.addEventListener('change',()=>{backgroundEnabled=!reduced.matches;updateFilm();});
 labelPause();
@@ -46,11 +51,6 @@ q('form').onsubmit=(event)=>{
   const text=Array.from(new FormData(event.currentTarget)).filter(([,v])=>v.trim()).map(([k,v])=>k+' — '+v.trim()).join('\n');
   location.href='https://wa.me/97474463345?text='+encodeURIComponent(text);
 };
-
-const header = q('header');
-const syncHeader = () => header.classList.toggle('solid', window.scrollY > 30);
-window.addEventListener('scroll', syncHeader, {passive:true});
-syncHeader();
 
 for (const link of document.querySelectorAll('[data-service]')) {
   link.addEventListener('click', () => { q('select[name=Service]').value = link.dataset.service; });
