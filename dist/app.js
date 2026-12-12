@@ -1,5 +1,6 @@
 const q = (s) => document.querySelector(s);
 const arabic = document.documentElement.lang === 'ar';
+const heroVideo = 'media/sailaban-hero.mp4';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const ambient = q('#ambient');
 const pause = q('#pause');
@@ -7,7 +8,7 @@ let backgroundEnabled = !reduced.matches && !navigator.connection?.saveData;
 let visible = true;
 function updateFilm() {
   if (backgroundEnabled && visible && !document.hidden && !q('dialog').open) {
-    if (!ambient.getAttribute('src')) ambient.src = 'media/adzee-reel.mp4';
+    if (!ambient.getAttribute('src')) ambient.src = heroVideo;
     ambient.play().catch(labelPause);
   } else ambient.pause();
 }
@@ -21,20 +22,19 @@ new IntersectionObserver(([e]) => { visible=e.isIntersecting; updateFilm(); }).o
 document.addEventListener('visibilitychange',updateFilm);
 reduced.addEventListener('change',()=>{backgroundEnabled=!reduced.matches;updateFilm();});
 labelPause();
-function present(title, description, assets, film) {
-  const viewer=q('#viewer'); viewer.replaceChildren(); viewer.className=film?'':'gallery';
-  for (const asset of assets.split(',')) {
-    const el=document.createElement(film?'video':'img');
-    if (film) { el.controls=true; el.playsInline=true; if (asset !== 'adzee-reel') el.poster='media/'+asset+'.webp'; }
-    else el.alt=title;
-    el.src='media/'+asset+(film?'.mp4':'.webp'); viewer.append(el);
-  }
-  q('#title').textContent=title; q('#description').textContent=description;
-  q('dialog').setAttribute('aria-labelledby','title'); q('dialog').showModal(); ambient.pause();
-  viewer.querySelector('video')?.play().catch(()=>{});
-}
-q('#playReel').onclick=()=>present(arabic?'فيلم الاستوديو':'Studio reel',arabic?'مختارات من أفلام أدزي.':'A selection of Adzee films.','adzee-reel',true);
-
+q('#playReel').onclick = () => {
+  const video = document.createElement('video');
+  video.controls = true;
+  video.playsInline = true;
+  video.src = heroVideo;
+  q('#viewer').replaceChildren(video);
+  q('#title').textContent = arabic ? 'فيلم سايلابان' : 'Sailaban';
+  q('#description').textContent = '';
+  q('dialog').setAttribute('aria-labelledby', 'title');
+  q('dialog').showModal();
+  ambient.pause();
+  video.play().catch(() => {});
+};
 q('#close').onclick=()=>q('dialog').close();
 q('dialog').onclose=()=>{q('#viewer').replaceChildren();updateFilm();};
 for(const button of document.querySelectorAll('[data-filter]')) button.onclick=()=>{
