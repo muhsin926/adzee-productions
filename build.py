@@ -61,6 +61,8 @@ for ar in [False,True]:
  links=''.join(f'<a href="#{k}">{v}</a>' for k,v in nav)
  cards=''
  for key,en,arab,cat,cat_ar,kind,kind_ar,assets,desc,desc_ar in projects:
+  if key in {'arabian', 'gamify'}:
+   continue
   film=kind=='Film'; title=t(en,arab); category=t(cat,cat_ar)
   page = f'projects/{key}{t("", "-ar")}.html'
   cards+=f"""<a class="project" data-kind="{'film' if film else 'photo'}" href="{page}"><span class="frame"><img loading="lazy" src="media/{covers.get(key, key)}.webp" alt=""><span class="projectname"><small>{category} · {t(kind,kind_ar)}</small>{title}</span><span class="projectopen" aria-hidden="true">↗</span></span></a>"""
