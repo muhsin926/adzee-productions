@@ -7,7 +7,7 @@ let backgroundEnabled = !reduced.matches && !navigator.connection?.saveData;
 let visible = true;
 function updateFilm() {
   if (backgroundEnabled && visible && !document.hidden && !q('dialog').open) {
-    if (!ambient.getAttribute('src')) ambient.src = 'media/studio-reel.mp4';
+    if (!ambient.getAttribute('src')) ambient.src = 'media/adzee-reel.mp4';
     ambient.play().catch(labelPause);
   } else ambient.pause();
 }
@@ -25,7 +25,7 @@ function present(title, description, assets, film) {
   const viewer=q('#viewer'); viewer.replaceChildren(); viewer.className=film?'':'gallery';
   for (const asset of assets.split(',')) {
     const el=document.createElement(film?'video':'img');
-    if (film) { el.controls=true; el.playsInline=true; if (asset !== 'studio-reel') el.poster='media/'+asset+'.webp'; }
+    if (film) { el.controls=true; el.playsInline=true; if (asset !== 'adzee-reel') el.poster='media/'+asset+'.webp'; }
     else el.alt=title;
     el.src='media/'+asset+(film?'.mp4':'.webp'); viewer.append(el);
   }
@@ -33,8 +33,8 @@ function present(title, description, assets, film) {
   q('dialog').setAttribute('aria-labelledby','title'); q('dialog').showModal(); ambient.pause();
   viewer.querySelector('video')?.play().catch(()=>{});
 }
-q('#playReel').onclick=()=>present(arabic?'فيلم الاستوديو':'Studio reel',arabic?'مختارات من أفلام أدزي.':'A selection of Adzee films.','studio-reel',true);
-for(const card of document.querySelectorAll('.project')) card.onclick=()=>present(card.dataset.title,card.dataset.desc,card.dataset.assets,card.dataset.kind==='film');
+q('#playReel').onclick=()=>present(arabic?'فيلم الاستوديو':'Studio reel',arabic?'مختارات من أفلام أدزي.':'A selection of Adzee films.','adzee-reel',true);
+
 q('#close').onclick=()=>q('dialog').close();
 q('dialog').onclose=()=>{q('#viewer').replaceChildren();updateFilm();};
 for(const button of document.querySelectorAll('[data-filter]')) button.onclick=()=>{

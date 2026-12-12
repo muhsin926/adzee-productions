@@ -67,3 +67,56 @@ footer{background:var(--ink);border-color:var(--line)}
 .reel:hover,.pause:hover,#close:hover,.servicecard a:hover,.filters button:not([aria-pressed=true]):hover{background:var(--navy-blend);border-color:#fff;text-decoration:none}
 .contact input,.contact select,.contact textarea,dialog{background:var(--navy-blend)}
 .contact option{background:var(--navy);color:var(--paper)}
+
+:root { --surface-radius: 20px; }
+.frame, .about img, .servicecard, .contact input, .contact select,
+.contact textarea, dialog, #viewer img, #viewer video, .asset {
+  border-radius: var(--surface-radius);
+}
+.project[hidden], .asset-navigation[hidden] { display: none; }
+.project-page { padding-top: clamp(110px, 15vw, 180px); }
+.project-page .kicker { margin-top: 40px; }
+.back-link { color: var(--mist); }
+.project-page h1 { margin-block: 16px; }
+.project-description { max-width: 52ch; color: var(--muted); font-size: 19px; }
+.project-page h2 { margin: 48px 0 20px; font-size: clamp(36px, 5vw, 62px); }
+.asset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: clamp(12px, 1.5vw, 22px);
+}
+.asset-grid-film { max-width: 620px; }
+.asset {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--navy-blend);
+  aspect-ratio: 4 / 3;
+}
+.asset img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .25s ease-out;
+}
+.asset:hover img { transform: scale(1.035); }
+.asset-dialog { width: min(1100px, 96vw); }
+.asset-toolbar, .asset-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.asset-toolbar { margin-bottom: 12px; }
+.asset-toolbar h2 { font-size: clamp(21px, 3vw, 35px); margin: 0; }
+.asset-toolbar #close { margin-bottom: 0; }
+.asset-navigation { margin-top: 12px; }
+.asset-navigation button {
+  border: 1px solid #fffb;
+  border-radius: 30px;
+  padding: 8px 16px;
+  background: transparent;
+  color: var(--paper);
+}
+.asset-navigation button:hover { background: var(--navy-blend); }
