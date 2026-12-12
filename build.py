@@ -14,7 +14,7 @@ projects.extend([
  ('content','Content videos','فيديوهات المحتوى','Brand content','محتوى العلامات','Film','فيلم','','Videos from our content shoots and restaurant productions.','فيديوهات من جلسات تصوير المحتوى وإنتاج المطاعم.'),
 ])
 
-covers = {'movements': 'movements-dsc00480', 'content': 'content-kubaba'}
+covers = {'movements': 'movements-dsc00480', 'content': 'content-sailaban'}
 
 def photo_items(pattern):
  return [(photo.stem, False, '', '', 'thumb-' + photo.stem)
