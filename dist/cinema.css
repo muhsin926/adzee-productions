@@ -123,3 +123,18 @@ footer{background:var(--ink);border-color:var(--line)}
 
 .heroText .whitebtn{text-shadow:none}
 @media(prefers-reduced-motion:reduce){header{transition:none}}
+
+.gallery-group-title {
+  margin: 32px 0 16px;
+  color: var(--mist);
+  font-size: clamp(20px, 3vw, 28px);
+}
+.asset-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 38px 14px 12px;
+  background: linear-gradient(transparent, #000e);
+  color: var(--paper);
+  font-size: 15px;
+  font-weight: 600;
+}
